@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-11-29T15:39:21Z",
+  "generatedAt": "2026-12-08T01:58:45Z",
   "generator": {
     "name": "@axtp/cpp-runtime-generator",
     "version": "1.0.0",
-    "commit": "5b7bbbe48fa12371bd08112211a6dcebd48c35a0"
+    "commit": "6b1a59a362fb07f215c7884684d856102711bd72"
   },
   "axtpSpec": {
     "repository": "https://github.com/Mostorm-Labs/axtp",
-    "tag": "spec/v0.22.0",
-    "version": "0.22.0",
-    "commit": "eb707cd5f5f151944bc260a587c25667e0f6525e",
+    "tag": "spec/v0.23.0",
+    "version": "0.23.0",
+    "commit": "840bc45ee85c375036a4d23f2f37ce22e4870d0e",
     "sourceMode": "release",
     "published": true
   },
   "runtime": {
     "name": "axtp-cpp-runtime",
-    "version": "0.22.0.0",
-    "commit": "5b7bbbe48fa12371bd08112211a6dcebd48c35a0"
+    "version": "0.23.0.0",
+    "commit": "6b1a59a362fb07f215c7884684d856102711bd72"
   },
   "inputs": {
-    "registryHash": "sha256:c6b19bc1636603e562aac0b28bbb498ac37fe115bec8ec8fa175af24838a30dc",
+    "registryHash": "sha256:0e47af0599b945b857b73d6434208c8632b95979e96a64f167ed7d4915e50f6d",
     "schemasHash": null,
     "conformanceHash": "sha256:cea3f4cddee09fbebeb01adcc783ba9cf61e57effc2279f2d4539227bf5485d2"
   }

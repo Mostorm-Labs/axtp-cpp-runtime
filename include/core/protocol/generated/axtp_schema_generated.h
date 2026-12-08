@@ -2441,6 +2441,7 @@ inline constexpr FieldDescriptor kSoftwareConfigChangedEventFields[] = {
 inline constexpr FieldDescriptor kLauncherConfigFields[] = {
     { 0x01, "displayName", FieldType::String, false, 0, 0 },
     { 0x02, "appearance", FieldType::Object, false, 0, 0 },
+    { 0x03, "kioskMode", FieldType::Bool, false, 0, 0 },
 };
 
 inline constexpr FieldDescriptor kLauncherAppearanceFields[] = {
@@ -2453,6 +2454,7 @@ inline constexpr FieldDescriptor kSoftwareConfigCapabilityFields[] = {
     { 0x01, "supportedTargets", FieldType::Array, true, 0, 0 },
     { 0x02, "supportsReset", FieldType::Bool, false, 0, 0 },
     { 0x03, "resetMayRestartSoftware", FieldType::Bool, false, 0, 0 },
+    { 0x04, "restartOnChangeFields", FieldType::Array, false, 0, 0 },
 };
 
 inline constexpr FieldDescriptor kSoftwareGetUpdatePolicyParamsFields[] = {
@@ -2758,6 +2760,57 @@ inline constexpr FieldDescriptor kStreamClockReportEventFields[] = {
     { 0x0A, "video", FieldType::Object, false, 0, 0 },
     { 0x0B, "discontinuity", FieldType::Bool, false, 0, 0 },
     { 0x0C, "reason", FieldType::Enum, false, 0, 0 },
+};
+
+inline constexpr FieldDescriptor kSystemGetRebootScheduleParamsFields[] = {
+
+};
+
+inline constexpr FieldDescriptor kSystemGetShutdownScheduleParamsFields[] = {
+
+};
+
+inline constexpr FieldDescriptor kSystemSetRebootScheduleParamsFields[] = {
+    { 0x01, "schedule", FieldType::Object, true, 0, 0 },
+};
+
+inline constexpr FieldDescriptor kSystemSetShutdownScheduleParamsFields[] = {
+    { 0x01, "schedule", FieldType::Object, true, 0, 0 },
+};
+
+inline constexpr FieldDescriptor kSystemRebootScheduleResultFields[] = {
+    { 0x01, "schedule", FieldType::Object, true, 0, 0 },
+};
+
+inline constexpr FieldDescriptor kSystemShutdownScheduleResultFields[] = {
+    { 0x01, "schedule", FieldType::Object, true, 0, 0 },
+};
+
+inline constexpr FieldDescriptor kSystemScheduleFields[] = {
+    { 0x01, "enabled", FieldType::Bool, true, 0, 0 },
+    { 0x02, "triggerType", FieldType::Enum, true, 0, 0 },
+    { 0x03, "trigger", FieldType::Object, true, 0, 0 },
+};
+
+inline constexpr FieldDescriptor kSystemWeeklyTriggerFields[] = {
+    { 0x01, "time", FieldType::String, true, 0, 0 },
+    { 0x02, "days", FieldType::Array, true, 0, 0 },
+    { 0x03, "timezone", FieldType::String, false, 0, 0 },
+};
+
+inline constexpr FieldDescriptor kSystemLifecycleStateChangedEventFields[] = {
+    { 0x01, "changedFields", FieldType::Array, true, 0, 0 },
+    { 0x02, "source", FieldType::Enum, false, 0, 0 },
+    { 0x03, "reason", FieldType::Enum, false, 0, 0 },
+    { 0x04, "stateRevision", FieldType::Uint32, false, 0, 0 },
+    { 0x05, "rebootSchedule", FieldType::Object, false, 0, 0 },
+    { 0x06, "shutdownSchedule", FieldType::Object, false, 0, 0 },
+};
+
+inline constexpr FieldDescriptor kSystemLifecycleCapabilityFields[] = {
+    { 0x01, "supportsRebootSchedule", FieldType::Bool, true, 0, 0 },
+    { 0x02, "supportsShutdownSchedule", FieldType::Bool, true, 0, 0 },
+    { 0x03, "supportedTriggerTypes", FieldType::Array, true, 0, 0 },
 };
 
 inline constexpr FieldDescriptor kVideoGetStreamCapabilitiesParamsFields[] = {
@@ -3223,9 +3276,9 @@ inline constexpr SchemaDescriptor kSoftwareSetConfigParamsSchema = { "SoftwareSe
 inline constexpr SchemaDescriptor kSoftwareResetConfigParamsSchema = { "SoftwareResetConfigParams", kSoftwareResetConfigParamsFields, 1 };
 inline constexpr SchemaDescriptor kSoftwareSetConfigResultSchema = { "SoftwareSetConfigResult", kSoftwareSetConfigResultFields, 0 };
 inline constexpr SchemaDescriptor kSoftwareConfigChangedEventSchema = { "SoftwareConfigChangedEvent", kSoftwareConfigChangedEventFields, 4 };
-inline constexpr SchemaDescriptor kLauncherConfigSchema = { "LauncherConfig", kLauncherConfigFields, 2 };
+inline constexpr SchemaDescriptor kLauncherConfigSchema = { "LauncherConfig", kLauncherConfigFields, 3 };
 inline constexpr SchemaDescriptor kLauncherAppearanceSchema = { "LauncherAppearance", kLauncherAppearanceFields, 3 };
-inline constexpr SchemaDescriptor kSoftwareConfigCapabilitySchema = { "SoftwareConfigCapability", kSoftwareConfigCapabilityFields, 3 };
+inline constexpr SchemaDescriptor kSoftwareConfigCapabilitySchema = { "SoftwareConfigCapability", kSoftwareConfigCapabilityFields, 4 };
 inline constexpr SchemaDescriptor kSoftwareGetUpdatePolicyParamsSchema = { "SoftwareGetUpdatePolicyParams", kSoftwareGetUpdatePolicyParamsFields, 1 };
 inline constexpr SchemaDescriptor kSoftwareUpdatePolicySchema = { "SoftwareUpdatePolicy", kSoftwareUpdatePolicyFields, 2 };
 inline constexpr SchemaDescriptor kSoftwareSetUpdatePolicyParamsSchema = { "SoftwareSetUpdatePolicyParams", kSoftwareSetUpdatePolicyParamsFields, 2 };
@@ -3272,6 +3325,16 @@ inline constexpr SchemaDescriptor kStreamStatsReportedEventSchema = { "StreamSta
 inline constexpr SchemaDescriptor kStreamFlowControlChangedEventSchema = { "StreamFlowControlChangedEvent", kStreamFlowControlChangedEventFields, 3 };
 inline constexpr SchemaDescriptor kStreamClockMediaAnchorSchema = { "StreamClockMediaAnchor", kStreamClockMediaAnchorFields, 6 };
 inline constexpr SchemaDescriptor kStreamClockReportEventSchema = { "StreamClockReportEvent", kStreamClockReportEventFields, 12 };
+inline constexpr SchemaDescriptor kSystemGetRebootScheduleParamsSchema = { "SystemGetRebootScheduleParams", kSystemGetRebootScheduleParamsFields, 0 };
+inline constexpr SchemaDescriptor kSystemGetShutdownScheduleParamsSchema = { "SystemGetShutdownScheduleParams", kSystemGetShutdownScheduleParamsFields, 0 };
+inline constexpr SchemaDescriptor kSystemSetRebootScheduleParamsSchema = { "SystemSetRebootScheduleParams", kSystemSetRebootScheduleParamsFields, 1 };
+inline constexpr SchemaDescriptor kSystemSetShutdownScheduleParamsSchema = { "SystemSetShutdownScheduleParams", kSystemSetShutdownScheduleParamsFields, 1 };
+inline constexpr SchemaDescriptor kSystemRebootScheduleResultSchema = { "SystemRebootScheduleResult", kSystemRebootScheduleResultFields, 1 };
+inline constexpr SchemaDescriptor kSystemShutdownScheduleResultSchema = { "SystemShutdownScheduleResult", kSystemShutdownScheduleResultFields, 1 };
+inline constexpr SchemaDescriptor kSystemScheduleSchema = { "SystemSchedule", kSystemScheduleFields, 3 };
+inline constexpr SchemaDescriptor kSystemWeeklyTriggerSchema = { "SystemWeeklyTrigger", kSystemWeeklyTriggerFields, 3 };
+inline constexpr SchemaDescriptor kSystemLifecycleStateChangedEventSchema = { "SystemLifecycleStateChangedEvent", kSystemLifecycleStateChangedEventFields, 6 };
+inline constexpr SchemaDescriptor kSystemLifecycleCapabilitySchema = { "SystemLifecycleCapability", kSystemLifecycleCapabilityFields, 3 };
 inline constexpr SchemaDescriptor kVideoGetStreamCapabilitiesParamsSchema = { "VideoGetStreamCapabilitiesParams", kVideoGetStreamCapabilitiesParamsFields, 2 };
 inline constexpr SchemaDescriptor kVideoStreamCapabilitiesSchema = { "VideoStreamCapabilities", kVideoStreamCapabilitiesFields, 11 };
 inline constexpr SchemaDescriptor kVideoStreamSourceSchema = { "VideoStreamSource", kVideoStreamSourceFields, 10 };

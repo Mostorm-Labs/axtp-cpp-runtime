@@ -43,6 +43,38 @@ struct MethodTraits<MethodId::DeviceSetEnrollmentState> {
 };
 
 template <>
+struct MethodTraits<MethodId::SystemGetRebootSchedule> {
+    using Request = SystemGetRebootScheduleParams;
+    using Response = SystemRebootScheduleResult;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::SystemGetRebootSchedule);
+    static constexpr const char* name = "system.getRebootSchedule";
+};
+
+template <>
+struct MethodTraits<MethodId::SystemSetRebootSchedule> {
+    using Request = SystemSetRebootScheduleParams;
+    using Response = SystemRebootScheduleResult;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::SystemSetRebootSchedule);
+    static constexpr const char* name = "system.setRebootSchedule";
+};
+
+template <>
+struct MethodTraits<MethodId::SystemGetShutdownSchedule> {
+    using Request = SystemGetShutdownScheduleParams;
+    using Response = SystemShutdownScheduleResult;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::SystemGetShutdownSchedule);
+    static constexpr const char* name = "system.getShutdownSchedule";
+};
+
+template <>
+struct MethodTraits<MethodId::SystemSetShutdownSchedule> {
+    using Request = SystemSetShutdownScheduleParams;
+    using Response = SystemShutdownScheduleResult;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::SystemSetShutdownSchedule);
+    static constexpr const char* name = "system.setShutdownSchedule";
+};
+
+template <>
 struct MethodTraits<MethodId::FirmwareGetUpdateCapabilities> {
     using Request = Empty;
     using Response = FirmwareUpdateCapabilities;
@@ -914,6 +946,13 @@ struct EventTraits<EventId::DeviceEnrollmentStateChanged> {
     using Event = DeviceEnrollmentStateChangedEvent;
     static constexpr std::uint16_t id = static_cast<std::uint16_t>(EventId::DeviceEnrollmentStateChanged);
     static constexpr const char* name = "device.enrollmentStateChanged";
+};
+
+template <>
+struct EventTraits<EventId::SystemLifecycleStateChanged> {
+    using Event = SystemLifecycleStateChangedEvent;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(EventId::SystemLifecycleStateChanged);
+    static constexpr const char* name = "system.lifecycleStateChanged";
 };
 
 template <>
