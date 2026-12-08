@@ -14,6 +14,7 @@ struct EventDescriptor {
 
 inline constexpr EventDescriptor kEventRegistry[] = {
     { 0x0102, "device.enrollmentStateChanged", "device", "DeviceEnrollmentStateChangedEvent" },
+    { 0x0301, "system.lifecycleStateChanged", "system", "SystemLifecycleStateChangedEvent" },
     { 0x0402, "firmware.updateProgressReported", "firmware", "FirmwareUpdateProgressEvent" },
     { 0x0403, "firmware.updateStateChanged", "firmware", "FirmwareUpdateStateChangedEvent" },
     { 0x0501, "stream.stateChanged", "stream", "StreamStateChangedEvent" },
@@ -64,6 +65,6 @@ inline constexpr EventDescriptor kEventRegistry[] = {
     { 0x1802, "sport.eventDetected", "sport", "SportEventDetectedEvent" },
 };
 
-inline constexpr std::size_t kEventRegistryCount = 49;
+inline constexpr std::size_t kEventRegistryCount = 50;
 
 } // namespace axtp

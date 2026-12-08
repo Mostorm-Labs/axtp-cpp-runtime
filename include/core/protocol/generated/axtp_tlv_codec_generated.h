@@ -2411,6 +2411,7 @@ constexpr std::uint8_t REASON = 0x04;
 namespace fields::launcher_config {
 constexpr std::uint8_t DISPLAY_NAME = 0x01;
 constexpr std::uint8_t APPEARANCE = 0x02;
+constexpr std::uint8_t KIOSK_MODE = 0x03;
 }
 
 namespace fields::launcher_appearance {
@@ -2423,6 +2424,7 @@ namespace fields::software_config_capability {
 constexpr std::uint8_t SUPPORTED_TARGETS = 0x01;
 constexpr std::uint8_t SUPPORTS_RESET = 0x02;
 constexpr std::uint8_t RESET_MAY_RESTART_SOFTWARE = 0x03;
+constexpr std::uint8_t RESTART_ON_CHANGE_FIELDS = 0x04;
 }
 
 namespace fields::software_get_update_policy_params {
@@ -2728,6 +2730,57 @@ constexpr std::uint8_t AUDIO = 0x09;
 constexpr std::uint8_t VIDEO = 0x0A;
 constexpr std::uint8_t DISCONTINUITY = 0x0B;
 constexpr std::uint8_t REASON = 0x0C;
+}
+
+namespace fields::system_get_reboot_schedule_params {
+
+}
+
+namespace fields::system_get_shutdown_schedule_params {
+
+}
+
+namespace fields::system_set_reboot_schedule_params {
+constexpr std::uint8_t SCHEDULE = 0x01;
+}
+
+namespace fields::system_set_shutdown_schedule_params {
+constexpr std::uint8_t SCHEDULE = 0x01;
+}
+
+namespace fields::system_reboot_schedule_result {
+constexpr std::uint8_t SCHEDULE = 0x01;
+}
+
+namespace fields::system_shutdown_schedule_result {
+constexpr std::uint8_t SCHEDULE = 0x01;
+}
+
+namespace fields::system_schedule {
+constexpr std::uint8_t ENABLED = 0x01;
+constexpr std::uint8_t TRIGGER_TYPE = 0x02;
+constexpr std::uint8_t TRIGGER = 0x03;
+}
+
+namespace fields::system_weekly_trigger {
+constexpr std::uint8_t TIME = 0x01;
+constexpr std::uint8_t DAYS = 0x02;
+constexpr std::uint8_t TIMEZONE = 0x03;
+}
+
+namespace fields::system_lifecycle_state_changed_event {
+constexpr std::uint8_t CHANGED_FIELDS = 0x01;
+constexpr std::uint8_t SOURCE = 0x02;
+constexpr std::uint8_t REASON = 0x03;
+constexpr std::uint8_t STATE_REVISION = 0x04;
+constexpr std::uint8_t REBOOT_SCHEDULE = 0x05;
+constexpr std::uint8_t SHUTDOWN_SCHEDULE = 0x06;
+}
+
+namespace fields::system_lifecycle_capability {
+constexpr std::uint8_t SUPPORTS_REBOOT_SCHEDULE = 0x01;
+constexpr std::uint8_t SUPPORTS_SHUTDOWN_SCHEDULE = 0x02;
+constexpr std::uint8_t SUPPORTED_TRIGGER_TYPES = 0x03;
 }
 
 namespace fields::video_get_stream_capabilities_params {
@@ -6122,6 +6175,8 @@ struct LauncherConfig {
     bool has_displayName = false;
     std::uint32_t appearance = 0;
     bool has_appearance = false;
+    bool kioskMode = false;
+    bool has_kioskMode = false;
 };
 
 struct LauncherAppearance {
@@ -6139,6 +6194,8 @@ struct SoftwareConfigCapability {
     bool has_supportsReset = false;
     bool resetMayRestartSoftware = false;
     bool has_resetMayRestartSoftware = false;
+    std::uint32_t restartOnChangeFields = 0;
+    bool has_restartOnChangeFields = false;
 };
 
 struct SoftwareGetUpdatePolicyParams {
@@ -6518,6 +6575,63 @@ struct StreamClockReportEvent {
     bool has_discontinuity = false;
     std::uint32_t reason = 0;
     bool has_reason = false;
+};
+
+struct SystemGetRebootScheduleParams {
+
+};
+
+struct SystemGetShutdownScheduleParams {
+
+};
+
+struct SystemSetRebootScheduleParams {
+    std::uint32_t schedule = 0;
+};
+
+struct SystemSetShutdownScheduleParams {
+    std::uint32_t schedule = 0;
+};
+
+struct SystemRebootScheduleResult {
+    std::uint32_t schedule = 0;
+};
+
+struct SystemShutdownScheduleResult {
+    std::uint32_t schedule = 0;
+};
+
+struct SystemSchedule {
+    bool enabled = false;
+    std::uint32_t triggerType = 0;
+    std::uint32_t trigger = 0;
+};
+
+struct SystemWeeklyTrigger {
+    const char* time = nullptr;
+    std::uint32_t days = 0;
+    const char* timezone = nullptr;
+    bool has_timezone = false;
+};
+
+struct SystemLifecycleStateChangedEvent {
+    std::uint32_t changedFields = 0;
+    std::uint32_t source = 0;
+    bool has_source = false;
+    std::uint32_t reason = 0;
+    bool has_reason = false;
+    std::uint32_t stateRevision = 0;
+    bool has_stateRevision = false;
+    std::uint32_t rebootSchedule = 0;
+    bool has_rebootSchedule = false;
+    std::uint32_t shutdownSchedule = 0;
+    bool has_shutdownSchedule = false;
+};
+
+struct SystemLifecycleCapability {
+    bool supportsRebootSchedule = false;
+    bool supportsShutdownSchedule = false;
+    std::uint32_t supportedTriggerTypes = 0;
 };
 
 struct VideoGetStreamCapabilitiesParams {
@@ -7809,6 +7923,36 @@ bool DecodeStreamClockMediaAnchor(TlvReader& reader, StreamClockMediaAnchor* out
 
 bool EncodeStreamClockReportEvent(const StreamClockReportEvent& input, TlvWriter& writer, ErrorCode* error);
 bool DecodeStreamClockReportEvent(TlvReader& reader, StreamClockReportEvent* output, ErrorCode* error);
+
+bool EncodeSystemGetRebootScheduleParams(const SystemGetRebootScheduleParams& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeSystemGetRebootScheduleParams(TlvReader& reader, SystemGetRebootScheduleParams* output, ErrorCode* error);
+
+bool EncodeSystemGetShutdownScheduleParams(const SystemGetShutdownScheduleParams& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeSystemGetShutdownScheduleParams(TlvReader& reader, SystemGetShutdownScheduleParams* output, ErrorCode* error);
+
+bool EncodeSystemSetRebootScheduleParams(const SystemSetRebootScheduleParams& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeSystemSetRebootScheduleParams(TlvReader& reader, SystemSetRebootScheduleParams* output, ErrorCode* error);
+
+bool EncodeSystemSetShutdownScheduleParams(const SystemSetShutdownScheduleParams& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeSystemSetShutdownScheduleParams(TlvReader& reader, SystemSetShutdownScheduleParams* output, ErrorCode* error);
+
+bool EncodeSystemRebootScheduleResult(const SystemRebootScheduleResult& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeSystemRebootScheduleResult(TlvReader& reader, SystemRebootScheduleResult* output, ErrorCode* error);
+
+bool EncodeSystemShutdownScheduleResult(const SystemShutdownScheduleResult& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeSystemShutdownScheduleResult(TlvReader& reader, SystemShutdownScheduleResult* output, ErrorCode* error);
+
+bool EncodeSystemSchedule(const SystemSchedule& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeSystemSchedule(TlvReader& reader, SystemSchedule* output, ErrorCode* error);
+
+bool EncodeSystemWeeklyTrigger(const SystemWeeklyTrigger& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeSystemWeeklyTrigger(TlvReader& reader, SystemWeeklyTrigger* output, ErrorCode* error);
+
+bool EncodeSystemLifecycleStateChangedEvent(const SystemLifecycleStateChangedEvent& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeSystemLifecycleStateChangedEvent(TlvReader& reader, SystemLifecycleStateChangedEvent* output, ErrorCode* error);
+
+bool EncodeSystemLifecycleCapability(const SystemLifecycleCapability& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeSystemLifecycleCapability(TlvReader& reader, SystemLifecycleCapability* output, ErrorCode* error);
 
 bool EncodeVideoGetStreamCapabilitiesParams(const VideoGetStreamCapabilitiesParams& input, TlvWriter& writer, ErrorCode* error);
 bool DecodeVideoGetStreamCapabilitiesParams(TlvReader& reader, VideoGetStreamCapabilitiesParams* output, ErrorCode* error);

@@ -63,6 +63,10 @@ enum class MethodId : std::uint16_t {
     DeviceGetPairingCode = 0x0102,
     DeviceGetEnrollmentState = 0x0103,
     DeviceSetEnrollmentState = 0x0104,
+    SystemGetRebootSchedule = 0x0301,
+    SystemSetRebootSchedule = 0x0302,
+    SystemGetShutdownSchedule = 0x0303,
+    SystemSetShutdownSchedule = 0x0304,
     FirmwareGetUpdateCapabilities = 0x0401,
     FirmwareBeginUpdate = 0x0402,
     FirmwareGetUpdateState = 0x0408,
@@ -175,6 +179,7 @@ enum class MethodId : std::uint16_t {
 
 enum class EventId : std::uint16_t {
     DeviceEnrollmentStateChanged = 0x0102,
+    SystemLifecycleStateChanged = 0x0301,
     FirmwareUpdateProgressReported = 0x0402,
     FirmwareUpdateStateChanged = 0x0403,
     StreamStateChanged = 0x0501,
@@ -395,6 +400,7 @@ enum class CapabilityId : std::uint16_t {
     ProtocolReservedRequestIdWidth = 0x0009,
     DeviceInfo = 0x0101,
     DeviceEnrollment = 0x0102,
+    SystemLifecycle = 0x0301,
     FirmwareUpdate = 0x0401,
     StreamFlowControl = 0x0501,
     VideoStream = 0x0801,
