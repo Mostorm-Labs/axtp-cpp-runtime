@@ -1938,6 +1938,35 @@ namespace fields::license_reconciliation_capabilities {
 constexpr std::uint8_t PERSISTENT_HELD_VERSION = 0x01;
 }
 
+namespace fields::apply_trial_result {
+constexpr std::uint8_t OUTCOME = 0x01;
+constexpr std::uint8_t PLAN = 0x02;
+constexpr std::uint8_t CREDENTIAL_PENDING = 0x03;
+}
+
+namespace fields::get_current_plan_result {
+constexpr std::uint8_t PLAN_KIND = 0x01;
+constexpr std::uint8_t PLAN_CODE = 0x02;
+constexpr std::uint8_t PLAN_NAME = 0x03;
+constexpr std::uint8_t EFFECTIVE_AT = 0x04;
+constexpr std::uint8_t EXPIRES_AT = 0x05;
+constexpr std::uint8_t TRIAL_CLAIMED = 0x06;
+constexpr std::uint8_t EVALUATED_AT = 0x07;
+}
+
+namespace fields::license_plan_summary {
+constexpr std::uint8_t PLAN_KIND = 0x01;
+constexpr std::uint8_t PLAN_CODE = 0x02;
+constexpr std::uint8_t PLAN_NAME = 0x03;
+constexpr std::uint8_t EFFECTIVE_AT = 0x04;
+constexpr std::uint8_t EXPIRES_AT = 0x05;
+}
+
+namespace fields::license_plan_self_service_capabilities {
+constexpr std::uint8_t SUPPORTS_PLAN_QUERY = 0x01;
+constexpr std::uint8_t SUPPORTS_TRIAL_APPLICATION = 0x02;
+}
+
 namespace fields::network_get_interfaces_params {
 constexpr std::uint8_t INCLUDE_DISABLED = 0x01;
 }
@@ -5568,6 +5597,35 @@ struct LicenseReconciliationCapabilities {
     bool persistentHeldVersion = false;
 };
 
+struct ApplyTrialResult {
+    std::uint32_t outcome = 0;
+    std::uint32_t plan = 0;
+    bool credentialPending = false;
+};
+
+struct GetCurrentPlanResult {
+    std::uint32_t planKind = 0;
+    const char* planCode = nullptr;
+    const char* planName = nullptr;
+    const char* effectiveAt = nullptr;
+    const char* expiresAt = nullptr;
+    bool trialClaimed = false;
+    const char* evaluatedAt = nullptr;
+};
+
+struct LicensePlanSummary {
+    std::uint32_t planKind = 0;
+    const char* planCode = nullptr;
+    const char* planName = nullptr;
+    const char* effectiveAt = nullptr;
+    const char* expiresAt = nullptr;
+};
+
+struct LicensePlanSelfServiceCapabilities {
+    bool supportsPlanQuery = false;
+    bool supportsTrialApplication = false;
+};
+
 struct NetworkGetInterfacesParams {
     bool includeDisabled = false;
     bool has_includeDisabled = false;
@@ -7542,6 +7600,18 @@ bool DecodeLicenseCredentialDeliveryCapabilities(TlvReader& reader, LicenseCrede
 
 bool EncodeLicenseReconciliationCapabilities(const LicenseReconciliationCapabilities& input, TlvWriter& writer, ErrorCode* error);
 bool DecodeLicenseReconciliationCapabilities(TlvReader& reader, LicenseReconciliationCapabilities* output, ErrorCode* error);
+
+bool EncodeApplyTrialResult(const ApplyTrialResult& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeApplyTrialResult(TlvReader& reader, ApplyTrialResult* output, ErrorCode* error);
+
+bool EncodeGetCurrentPlanResult(const GetCurrentPlanResult& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeGetCurrentPlanResult(TlvReader& reader, GetCurrentPlanResult* output, ErrorCode* error);
+
+bool EncodeLicensePlanSummary(const LicensePlanSummary& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeLicensePlanSummary(TlvReader& reader, LicensePlanSummary* output, ErrorCode* error);
+
+bool EncodeLicensePlanSelfServiceCapabilities(const LicensePlanSelfServiceCapabilities& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeLicensePlanSelfServiceCapabilities(TlvReader& reader, LicensePlanSelfServiceCapabilities* output, ErrorCode* error);
 
 bool EncodeNetworkGetInterfacesParams(const NetworkGetInterfacesParams& input, TlvWriter& writer, ErrorCode* error);
 bool DecodeNetworkGetInterfacesParams(TlvReader& reader, NetworkGetInterfacesParams* output, ErrorCode* error);

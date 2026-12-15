@@ -55,8 +55,9 @@ inline constexpr CapabilityDescriptor kCapabilityRegistry[] = {
     { 0x1901, "license.registration", "license", "object", "LicenseRegistrationCapabilities" },
     { 0x1902, "license.credentialDelivery", "license", "object", "LicenseCredentialDeliveryCapabilities" },
     { 0x1903, "license.reconciliation", "license", "object", "LicenseReconciliationCapabilities" },
+    { 0x1904, "license.planSelfService", "license", "object", "LicensePlanSelfServiceCapabilities" },
 };
 
-inline constexpr std::size_t kCapabilityRegistryCount = 41;
+inline constexpr std::size_t kCapabilityRegistryCount = 42;
 
 } // namespace axtp
