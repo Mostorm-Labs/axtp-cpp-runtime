@@ -165,6 +165,9 @@ inline constexpr ErrorDescriptor kErrorRegistry[] = {
     { 0x7002, "LICENSE_DEVICE_NOT_FOUND", "vendor", false },
     { 0x7003, "LICENSE_CREDENTIAL_STALE", "vendor", false },
     { 0x7004, "LICENSE_DEVICE_DISABLED", "vendor", true },
+    { 0x7005, "LICENSE_DEVICE_NOT_BOUND", "vendor", false },
+    { 0x7006, "LICENSE_TRIAL_ALREADY_USED", "vendor", false },
+    { 0x7007, "LICENSE_PLAN_UNAVAILABLE", "vendor", false },
     { 0x7F01, "LEGACY_CMD_UNMAPPED", "legacy", false },
     { 0x7F02, "LEGACY_STATUS_UNMAPPED", "legacy", false },
     { 0x7F03, "LEGACY_PAYLOAD_INVALID", "legacy", false },
@@ -175,6 +178,6 @@ inline constexpr ErrorDescriptor kErrorRegistry[] = {
     { 0x7F08, "LEGACY_RESPONSE_TIMEOUT", "legacy", true },
 };
 
-inline constexpr std::size_t kErrorRegistryCount = 160;
+inline constexpr std::size_t kErrorRegistryCount = 163;
 
 } // namespace axtp

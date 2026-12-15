@@ -938,6 +938,22 @@ struct MethodTraits<MethodId::LicenseResolveCredential> {
     static constexpr const char* name = "license.resolveCredential";
 };
 
+template <>
+struct MethodTraits<MethodId::LicenseApplyTrial> {
+    using Request = Empty;
+    using Response = ApplyTrialResult;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::LicenseApplyTrial);
+    static constexpr const char* name = "license.applyTrial";
+};
+
+template <>
+struct MethodTraits<MethodId::LicenseGetCurrentPlan> {
+    using Request = Empty;
+    using Response = GetCurrentPlanResult;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::LicenseGetCurrentPlan);
+    static constexpr const char* name = "license.getCurrentPlan";
+};
+
 template <EventId Id>
 struct EventTraits;
 

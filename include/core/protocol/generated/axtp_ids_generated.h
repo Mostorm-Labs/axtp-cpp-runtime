@@ -175,6 +175,8 @@ enum class MethodId : std::uint16_t {
     LicenseReconcile = 0x1903,
     LicenseDeliverCredential = 0x1904,
     LicenseResolveCredential = 0x1905,
+    LicenseApplyTrial = 0x1906,
+    LicenseGetCurrentPlan = 0x1907,
 };
 
 enum class EventId : std::uint16_t {
@@ -383,6 +385,9 @@ enum class ErrorCode : std::uint16_t {
     LicenseDeviceNotFound = 0x7002,
     LicenseCredentialStale = 0x7003,
     LicenseDeviceDisabled = 0x7004,
+    LicenseDeviceNotBound = 0x7005,
+    LicenseTrialAlreadyUsed = 0x7006,
+    LicensePlanUnavailable = 0x7007,
     LegacyCmdUnmapped = 0x7F01,
     LegacyStatusUnmapped = 0x7F02,
     LegacyPayloadInvalid = 0x7F03,
@@ -435,6 +440,7 @@ enum class CapabilityId : std::uint16_t {
     LicenseRegistration = 0x1901,
     LicenseCredentialDelivery = 0x1902,
     LicenseReconciliation = 0x1903,
+    LicensePlanSelfService = 0x1904,
 };
 
 } // namespace axtp
