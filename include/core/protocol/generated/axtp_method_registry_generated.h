@@ -18,6 +18,7 @@ inline constexpr MethodDescriptor kMethodRegistry[] = {
     { 0x0102, "device.getPairingCode", "device", "DeviceGetPairingCodeParams", "DevicePairingCodeInfo" },
     { 0x0103, "device.getEnrollmentState", "device", "DeviceGetEnrollmentStateParams", "DeviceEnrollmentInfo" },
     { 0x0104, "device.setEnrollmentState", "device", "DeviceSetEnrollmentStateParams", "DeviceSetEnrollmentStateResult" },
+    { 0x0105, "device.unenroll", "device", "DeviceUnenrollParams", "DeviceSetEnrollmentStateResult" },
     { 0x0301, "system.getRebootSchedule", "system", "SystemGetRebootScheduleParams", "SystemRebootScheduleResult" },
     { 0x0302, "system.setRebootSchedule", "system", "SystemSetRebootScheduleParams", "SystemRebootScheduleResult" },
     { 0x0303, "system.getShutdownSchedule", "system", "SystemGetShutdownScheduleParams", "SystemShutdownScheduleResult" },
@@ -134,6 +135,6 @@ inline constexpr MethodDescriptor kMethodRegistry[] = {
     { 0x1907, "license.getCurrentPlan", "license", "Empty", "GetCurrentPlanResult" },
 };
 
-inline constexpr std::size_t kMethodRegistryCount = 118;
+inline constexpr std::size_t kMethodRegistryCount = 119;
 
 } // namespace axtp

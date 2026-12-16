@@ -43,6 +43,14 @@ struct MethodTraits<MethodId::DeviceSetEnrollmentState> {
 };
 
 template <>
+struct MethodTraits<MethodId::DeviceUnenroll> {
+    using Request = DeviceUnenrollParams;
+    using Response = DeviceSetEnrollmentStateResult;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::DeviceUnenroll);
+    static constexpr const char* name = "device.unenroll";
+};
+
+template <>
 struct MethodTraits<MethodId::SystemGetRebootSchedule> {
     using Request = SystemGetRebootScheduleParams;
     using Response = SystemRebootScheduleResult;

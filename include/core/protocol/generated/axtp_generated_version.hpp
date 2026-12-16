@@ -4,12 +4,12 @@
 namespace axtp::generated {
 
 inline constexpr const char* kRuntimeName = "axtp-cpp-runtime";
-inline constexpr const char* kRuntimeVersion = "0.25.0.0";
-inline constexpr const char* kSpecVersion = "0.25.0";
-inline constexpr const char* kSpecTag = "spec/v0.25.0";
-inline constexpr const char* kSpecCommit = "81bf490c97ebea621c7f0b39d4b8a57d19c21eca";
+inline constexpr const char* kRuntimeVersion = "0.26.0.0";
+inline constexpr const char* kSpecVersion = "0.26.0";
+inline constexpr const char* kSpecTag = "spec/v0.26.0";
+inline constexpr const char* kSpecCommit = "cd2ff59b1b6d8cda25e1064e81aca3e480821b77";
 inline constexpr const char* kGeneratorName = "@axtp/cpp-runtime-generator";
 inline constexpr const char* kGeneratorVersion = "1.0.0";
-inline constexpr const char* kGeneratedAt = "2026-12-15T10:49:06Z";
+inline constexpr const char* kGeneratedAt = "2026-12-16T08:31:54Z";
 
 }  // namespace axtp::generated
