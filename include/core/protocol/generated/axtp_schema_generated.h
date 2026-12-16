@@ -1727,6 +1727,11 @@ inline constexpr FieldDescriptor kDeviceEnrollmentStateChangedEventFields[] = {
     { 0x05, "triggerId", FieldType::String, false, 0, 0 },
 };
 
+inline constexpr FieldDescriptor kDeviceUnenrollParamsFields[] = {
+    { 0x01, "reason", FieldType::Enum, false, 0, 0 },
+    { 0x02, "message", FieldType::String, false, 0, 0 },
+};
+
 inline constexpr FieldDescriptor kDeviceEnrollmentCapabilityFields[] = {
     { 0x01, "supportsPairingCode", FieldType::Bool, false, 0, 0 },
     { 0x02, "pairingCodeTtlSeconds", FieldType::Uint32, false, 0, 0 },
@@ -1735,6 +1740,7 @@ inline constexpr FieldDescriptor kDeviceEnrollmentCapabilityFields[] = {
     { 0x05, "supportedPurposes", FieldType::Array, false, 0, 0 },
     { 0x06, "maxActivePairingCodes", FieldType::Uint32, false, 0, 0 },
     { 0x07, "pairingCodeLength", FieldType::Uint32, false, 6, 8 },
+    { 0x08, "supportsLocalUnenroll", FieldType::Bool, false, 0, 0 },
 };
 
 inline constexpr FieldDescriptor kFirmwareUpdateCapabilitiesFields[] = {
@@ -3191,7 +3197,8 @@ inline constexpr SchemaDescriptor kDeviceEnrollmentEndpointSummarySchema = { "De
 inline constexpr SchemaDescriptor kDeviceSetEnrollmentStateParamsSchema = { "DeviceSetEnrollmentStateParams", kDeviceSetEnrollmentStateParamsFields, 4 };
 inline constexpr SchemaDescriptor kDeviceSetEnrollmentStateResultSchema = { "DeviceSetEnrollmentStateResult", kDeviceSetEnrollmentStateResultFields, 2 };
 inline constexpr SchemaDescriptor kDeviceEnrollmentStateChangedEventSchema = { "DeviceEnrollmentStateChangedEvent", kDeviceEnrollmentStateChangedEventFields, 5 };
-inline constexpr SchemaDescriptor kDeviceEnrollmentCapabilitySchema = { "DeviceEnrollmentCapability", kDeviceEnrollmentCapabilityFields, 7 };
+inline constexpr SchemaDescriptor kDeviceUnenrollParamsSchema = { "DeviceUnenrollParams", kDeviceUnenrollParamsFields, 2 };
+inline constexpr SchemaDescriptor kDeviceEnrollmentCapabilitySchema = { "DeviceEnrollmentCapability", kDeviceEnrollmentCapabilityFields, 8 };
 inline constexpr SchemaDescriptor kFirmwareUpdateCapabilitiesSchema = { "FirmwareUpdateCapabilities", kFirmwareUpdateCapabilitiesFields, 7 };
 inline constexpr SchemaDescriptor kBeginUpdateParamsSchema = { "BeginUpdateParams", kBeginUpdateParamsFields, 1 };
 inline constexpr SchemaDescriptor kBeginUpdateResultSchema = { "BeginUpdateResult", kBeginUpdateResultFields, 4 };

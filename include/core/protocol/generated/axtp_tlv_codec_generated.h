@@ -1697,6 +1697,11 @@ constexpr std::uint8_t TRIGGER_METHOD = 0x04;
 constexpr std::uint8_t TRIGGER_ID = 0x05;
 }
 
+namespace fields::device_unenroll_params {
+constexpr std::uint8_t REASON = 0x01;
+constexpr std::uint8_t MESSAGE = 0x02;
+}
+
 namespace fields::device_enrollment_capability {
 constexpr std::uint8_t SUPPORTS_PAIRING_CODE = 0x01;
 constexpr std::uint8_t PAIRING_CODE_TTL_SECONDS = 0x02;
@@ -1705,6 +1710,7 @@ constexpr std::uint8_t ENDPOINT_TYPES = 0x04;
 constexpr std::uint8_t SUPPORTED_PURPOSES = 0x05;
 constexpr std::uint8_t MAX_ACTIVE_PAIRING_CODES = 0x06;
 constexpr std::uint8_t PAIRING_CODE_LENGTH = 0x07;
+constexpr std::uint8_t SUPPORTS_LOCAL_UNENROLL = 0x08;
 }
 
 namespace fields::firmware_update_capabilities {
@@ -5318,6 +5324,13 @@ struct DeviceEnrollmentStateChangedEvent {
     bool has_triggerId = false;
 };
 
+struct DeviceUnenrollParams {
+    std::uint32_t reason = 0;
+    bool has_reason = false;
+    const char* message = nullptr;
+    bool has_message = false;
+};
+
 struct DeviceEnrollmentCapability {
     bool supportsPairingCode = false;
     bool has_supportsPairingCode = false;
@@ -5333,6 +5346,8 @@ struct DeviceEnrollmentCapability {
     bool has_maxActivePairingCodes = false;
     std::uint32_t pairingCodeLength = 0;
     bool has_pairingCodeLength = false;
+    bool supportsLocalUnenroll = false;
+    bool has_supportsLocalUnenroll = false;
 };
 
 struct FirmwareUpdateCapabilities {
@@ -7492,6 +7507,9 @@ bool DecodeDeviceSetEnrollmentStateResult(TlvReader& reader, DeviceSetEnrollment
 
 bool EncodeDeviceEnrollmentStateChangedEvent(const DeviceEnrollmentStateChangedEvent& input, TlvWriter& writer, ErrorCode* error);
 bool DecodeDeviceEnrollmentStateChangedEvent(TlvReader& reader, DeviceEnrollmentStateChangedEvent* output, ErrorCode* error);
+
+bool EncodeDeviceUnenrollParams(const DeviceUnenrollParams& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeDeviceUnenrollParams(TlvReader& reader, DeviceUnenrollParams* output, ErrorCode* error);
 
 bool EncodeDeviceEnrollmentCapability(const DeviceEnrollmentCapability& input, TlvWriter& writer, ErrorCode* error);
 bool DecodeDeviceEnrollmentCapability(TlvReader& reader, DeviceEnrollmentCapability* output, ErrorCode* error);
