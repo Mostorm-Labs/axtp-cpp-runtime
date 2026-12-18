@@ -23,6 +23,10 @@ inline constexpr MethodDescriptor kMethodRegistry[] = {
     { 0x0302, "system.setRebootSchedule", "system", "SystemSetRebootScheduleParams", "SystemRebootScheduleResult" },
     { 0x0303, "system.getShutdownSchedule", "system", "SystemGetShutdownScheduleParams", "SystemShutdownScheduleResult" },
     { 0x0304, "system.setShutdownSchedule", "system", "SystemSetShutdownScheduleParams", "SystemShutdownScheduleResult" },
+    { 0x0305, "system.getScriptExecutionCapabilities", "system", "GetScriptExecutionCapabilitiesParams", "GetScriptExecutionCapabilitiesResult" },
+    { 0x0306, "system.createScriptExecution", "system", "CreateScriptExecutionParams", "ScriptExecutionSnapshot" },
+    { 0x0307, "system.getScriptExecution", "system", "ScriptExecutionRef", "ScriptExecutionResult" },
+    { 0x0308, "system.cancelScriptExecution", "system", "ScriptExecutionRef", "ScriptExecutionSnapshot" },
     { 0x0401, "firmware.getUpdateCapabilities", "firmware", "Empty", "FirmwareUpdateCapabilities" },
     { 0x0402, "firmware.beginUpdate", "firmware", "BeginUpdateParams", "BeginUpdateResult" },
     { 0x0408, "firmware.getUpdateState", "firmware", "GetUpdateStateParams", "FirmwareUpdateState" },
@@ -133,8 +137,9 @@ inline constexpr MethodDescriptor kMethodRegistry[] = {
     { 0x1905, "license.resolveCredential", "license", "ResolveCredentialParams", "ResolveCredentialResult" },
     { 0x1906, "license.applyTrial", "license", "Empty", "ApplyTrialResult" },
     { 0x1907, "license.getCurrentPlan", "license", "Empty", "GetCurrentPlanResult" },
+    { 0x1908, "license.requestTrialExpiryReminder", "license", "Empty", "RequestTrialExpiryReminderResult" },
 };
 
-inline constexpr std::size_t kMethodRegistryCount = 119;
+inline constexpr std::size_t kMethodRegistryCount = 124;
 
 } // namespace axtp

@@ -21,6 +21,7 @@ inline constexpr CapabilityDescriptor kCapabilityRegistry[] = {
     { 0x0101, "device.info", "device", "object", "DeviceInfoCapability" },
     { 0x0102, "device.enrollment", "device", "object", "DeviceEnrollmentCapability" },
     { 0x0301, "system.lifecycle", "system", "object", "SystemLifecycleCapability" },
+    { 0x0302, "system.scriptExecution", "system", "object", "ScriptExecutionCapability" },
     { 0x0401, "firmware.update", "firmware", "object", "FirmwareUpdateCapabilities" },
     { 0x0501, "stream.flowControl", "stream", "object", "StreamFlowControlCapabilities" },
     { 0x0801, "video.stream", "video", "object", "VideoStreamCapabilities" },
@@ -58,6 +59,6 @@ inline constexpr CapabilityDescriptor kCapabilityRegistry[] = {
     { 0x1904, "license.planSelfService", "license", "object", "LicensePlanSelfServiceCapabilities" },
 };
 
-inline constexpr std::size_t kCapabilityRegistryCount = 42;
+inline constexpr std::size_t kCapabilityRegistryCount = 43;
 
 } // namespace axtp
