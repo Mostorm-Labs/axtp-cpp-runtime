@@ -1869,6 +1869,10 @@ constexpr std::uint8_t WHEEL_UNITS = 0x04;
 constexpr std::uint8_t CONTINUOUS_SCROLL = 0x05;
 }
 
+namespace fields::request_trial_expiry_reminder_result {
+constexpr std::uint8_t OUTCOME = 0x01;
+}
+
 namespace fields::register_identity_result {
 constexpr std::uint8_t DEVICE_ID = 0x01;
 constexpr std::uint8_t STATUS = 0x02;
@@ -1971,6 +1975,7 @@ constexpr std::uint8_t EXPIRES_AT = 0x05;
 namespace fields::license_plan_self_service_capabilities {
 constexpr std::uint8_t SUPPORTS_PLAN_QUERY = 0x01;
 constexpr std::uint8_t SUPPORTS_TRIAL_APPLICATION = 0x02;
+constexpr std::uint8_t SUPPORTS_TRIAL_EXPIRY_REMINDER = 0x03;
 }
 
 namespace fields::network_get_interfaces_params {
@@ -2816,6 +2821,52 @@ namespace fields::system_lifecycle_capability {
 constexpr std::uint8_t SUPPORTS_REBOOT_SCHEDULE = 0x01;
 constexpr std::uint8_t SUPPORTS_SHUTDOWN_SCHEDULE = 0x02;
 constexpr std::uint8_t SUPPORTED_TRIGGER_TYPES = 0x03;
+}
+
+namespace fields::get_script_execution_capabilities_params {
+
+}
+
+namespace fields::get_script_execution_capabilities_result {
+constexpr std::uint8_t CAPABILITY = 0x01;
+}
+
+namespace fields::create_script_execution_params {
+constexpr std::uint8_t EXECUTION_ID = 0x01;
+constexpr std::uint8_t INTERPRETER = 0x02;
+constexpr std::uint8_t SCRIPT = 0x03;
+}
+
+namespace fields::script_execution_ref {
+constexpr std::uint8_t EXECUTION_ID = 0x01;
+}
+
+namespace fields::script_execution_snapshot {
+constexpr std::uint8_t EXECUTION_ID = 0x01;
+constexpr std::uint8_t STATE = 0x02;
+constexpr std::uint8_t CANCEL_REQUESTED = 0x03;
+constexpr std::uint8_t EXIT_CODE = 0x04;
+constexpr std::uint8_t REASON = 0x05;
+}
+
+namespace fields::script_execution_result {
+constexpr std::uint8_t EXECUTION_ID = 0x01;
+constexpr std::uint8_t STATE = 0x02;
+constexpr std::uint8_t CANCEL_REQUESTED = 0x03;
+constexpr std::uint8_t EXIT_CODE = 0x04;
+constexpr std::uint8_t REASON = 0x05;
+constexpr std::uint8_t STDOUT = 0x06;
+constexpr std::uint8_t STDERR = 0x07;
+constexpr std::uint8_t TRUNCATED = 0x08;
+}
+
+namespace fields::script_execution_capability {
+constexpr std::uint8_t ENABLED = 0x01;
+constexpr std::uint8_t INTERPRETERS = 0x02;
+constexpr std::uint8_t MAX_SCRIPT_BYTES = 0x03;
+constexpr std::uint8_t MAX_OUTPUT_BYTES = 0x04;
+constexpr std::uint8_t EXECUTION_TIME_LIMIT_MS = 0x05;
+constexpr std::uint8_t RESULT_RETENTION_MS = 0x06;
 }
 
 namespace fields::video_get_stream_capabilities_params {
@@ -5530,6 +5581,10 @@ struct InputMouseConstraints {
     bool continuousScroll = false;
 };
 
+struct RequestTrialExpiryReminderResult {
+    std::uint32_t outcome = 0;
+};
+
 struct RegisterIdentityResult {
     const char* deviceId = nullptr;
     std::uint32_t status = 0;
@@ -5639,6 +5694,8 @@ struct LicensePlanSummary {
 struct LicensePlanSelfServiceCapabilities {
     bool supportsPlanQuery = false;
     bool supportsTrialApplication = false;
+    bool supportsTrialExpiryReminder = false;
+    bool has_supportsTrialExpiryReminder = false;
 };
 
 struct NetworkGetInterfacesParams {
@@ -6707,6 +6764,61 @@ struct SystemLifecycleCapability {
     std::uint32_t supportedTriggerTypes = 0;
 };
 
+struct GetScriptExecutionCapabilitiesParams {
+
+};
+
+struct GetScriptExecutionCapabilitiesResult {
+    std::uint32_t capability = 0;
+};
+
+struct CreateScriptExecutionParams {
+    const char* executionId = nullptr;
+    std::uint32_t interpreter = 0;
+    const char* script = nullptr;
+};
+
+struct ScriptExecutionRef {
+    const char* executionId = nullptr;
+};
+
+struct ScriptExecutionSnapshot {
+    const char* executionId = nullptr;
+    std::uint32_t state = 0;
+    bool cancelRequested = false;
+    bool has_cancelRequested = false;
+    std::int64_t exitCode = 0;
+    bool has_exitCode = false;
+    std::uint32_t reason = 0;
+    bool has_reason = false;
+};
+
+struct ScriptExecutionResult {
+    const char* executionId = nullptr;
+    std::uint32_t state = 0;
+    bool cancelRequested = false;
+    bool has_cancelRequested = false;
+    std::int64_t exitCode = 0;
+    bool has_exitCode = false;
+    std::uint32_t reason = 0;
+    bool has_reason = false;
+    const char* stdout = nullptr;
+    bool has_stdout = false;
+    const char* stderr = nullptr;
+    bool has_stderr = false;
+    bool truncated = false;
+    bool has_truncated = false;
+};
+
+struct ScriptExecutionCapability {
+    bool enabled = false;
+    std::uint32_t interpreters = 0;
+    std::uint32_t maxScriptBytes = 0;
+    std::uint32_t maxOutputBytes = 0;
+    std::uint32_t executionTimeLimitMs = 0;
+    std::uint32_t resultRetentionMs = 0;
+};
+
 struct VideoGetStreamCapabilitiesParams {
     const char* source = nullptr;
     bool has_source = false;
@@ -7577,6 +7689,9 @@ bool DecodeInputTouchConstraints(TlvReader& reader, InputTouchConstraints* outpu
 bool EncodeInputMouseConstraints(const InputMouseConstraints& input, TlvWriter& writer, ErrorCode* error);
 bool DecodeInputMouseConstraints(TlvReader& reader, InputMouseConstraints* output, ErrorCode* error);
 
+bool EncodeRequestTrialExpiryReminderResult(const RequestTrialExpiryReminderResult& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeRequestTrialExpiryReminderResult(TlvReader& reader, RequestTrialExpiryReminderResult* output, ErrorCode* error);
+
 bool EncodeRegisterIdentityResult(const RegisterIdentityResult& input, TlvWriter& writer, ErrorCode* error);
 bool DecodeRegisterIdentityResult(TlvReader& reader, RegisterIdentityResult* output, ErrorCode* error);
 
@@ -8041,6 +8156,27 @@ bool DecodeSystemLifecycleStateChangedEvent(TlvReader& reader, SystemLifecycleSt
 
 bool EncodeSystemLifecycleCapability(const SystemLifecycleCapability& input, TlvWriter& writer, ErrorCode* error);
 bool DecodeSystemLifecycleCapability(TlvReader& reader, SystemLifecycleCapability* output, ErrorCode* error);
+
+bool EncodeGetScriptExecutionCapabilitiesParams(const GetScriptExecutionCapabilitiesParams& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeGetScriptExecutionCapabilitiesParams(TlvReader& reader, GetScriptExecutionCapabilitiesParams* output, ErrorCode* error);
+
+bool EncodeGetScriptExecutionCapabilitiesResult(const GetScriptExecutionCapabilitiesResult& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeGetScriptExecutionCapabilitiesResult(TlvReader& reader, GetScriptExecutionCapabilitiesResult* output, ErrorCode* error);
+
+bool EncodeCreateScriptExecutionParams(const CreateScriptExecutionParams& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeCreateScriptExecutionParams(TlvReader& reader, CreateScriptExecutionParams* output, ErrorCode* error);
+
+bool EncodeScriptExecutionRef(const ScriptExecutionRef& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeScriptExecutionRef(TlvReader& reader, ScriptExecutionRef* output, ErrorCode* error);
+
+bool EncodeScriptExecutionSnapshot(const ScriptExecutionSnapshot& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeScriptExecutionSnapshot(TlvReader& reader, ScriptExecutionSnapshot* output, ErrorCode* error);
+
+bool EncodeScriptExecutionResult(const ScriptExecutionResult& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeScriptExecutionResult(TlvReader& reader, ScriptExecutionResult* output, ErrorCode* error);
+
+bool EncodeScriptExecutionCapability(const ScriptExecutionCapability& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeScriptExecutionCapability(TlvReader& reader, ScriptExecutionCapability* output, ErrorCode* error);
 
 bool EncodeVideoGetStreamCapabilitiesParams(const VideoGetStreamCapabilitiesParams& input, TlvWriter& writer, ErrorCode* error);
 bool DecodeVideoGetStreamCapabilitiesParams(TlvReader& reader, VideoGetStreamCapabilitiesParams* output, ErrorCode* error);

@@ -168,6 +168,8 @@ inline constexpr ErrorDescriptor kErrorRegistry[] = {
     { 0x7005, "LICENSE_DEVICE_NOT_BOUND", "vendor", false },
     { 0x7006, "LICENSE_TRIAL_ALREADY_USED", "vendor", false },
     { 0x7007, "LICENSE_PLAN_UNAVAILABLE", "vendor", false },
+    { 0x7008, "LICENSE_TRIAL_REMINDER_NOT_ELIGIBLE", "vendor", false },
+    { 0x7009, "LICENSE_ADMIN_EMAIL_UNAVAILABLE", "vendor", false },
     { 0x7F01, "LEGACY_CMD_UNMAPPED", "legacy", false },
     { 0x7F02, "LEGACY_STATUS_UNMAPPED", "legacy", false },
     { 0x7F03, "LEGACY_PAYLOAD_INVALID", "legacy", false },
@@ -178,6 +180,6 @@ inline constexpr ErrorDescriptor kErrorRegistry[] = {
     { 0x7F08, "LEGACY_RESPONSE_TIMEOUT", "legacy", true },
 };
 
-inline constexpr std::size_t kErrorRegistryCount = 163;
+inline constexpr std::size_t kErrorRegistryCount = 165;
 
 } // namespace axtp

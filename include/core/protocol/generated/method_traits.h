@@ -83,6 +83,38 @@ struct MethodTraits<MethodId::SystemSetShutdownSchedule> {
 };
 
 template <>
+struct MethodTraits<MethodId::SystemGetScriptExecutionCapabilities> {
+    using Request = GetScriptExecutionCapabilitiesParams;
+    using Response = GetScriptExecutionCapabilitiesResult;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::SystemGetScriptExecutionCapabilities);
+    static constexpr const char* name = "system.getScriptExecutionCapabilities";
+};
+
+template <>
+struct MethodTraits<MethodId::SystemCreateScriptExecution> {
+    using Request = CreateScriptExecutionParams;
+    using Response = ScriptExecutionSnapshot;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::SystemCreateScriptExecution);
+    static constexpr const char* name = "system.createScriptExecution";
+};
+
+template <>
+struct MethodTraits<MethodId::SystemGetScriptExecution> {
+    using Request = ScriptExecutionRef;
+    using Response = ScriptExecutionResult;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::SystemGetScriptExecution);
+    static constexpr const char* name = "system.getScriptExecution";
+};
+
+template <>
+struct MethodTraits<MethodId::SystemCancelScriptExecution> {
+    using Request = ScriptExecutionRef;
+    using Response = ScriptExecutionSnapshot;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::SystemCancelScriptExecution);
+    static constexpr const char* name = "system.cancelScriptExecution";
+};
+
+template <>
 struct MethodTraits<MethodId::FirmwareGetUpdateCapabilities> {
     using Request = Empty;
     using Response = FirmwareUpdateCapabilities;
@@ -960,6 +992,14 @@ struct MethodTraits<MethodId::LicenseGetCurrentPlan> {
     using Response = GetCurrentPlanResult;
     static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::LicenseGetCurrentPlan);
     static constexpr const char* name = "license.getCurrentPlan";
+};
+
+template <>
+struct MethodTraits<MethodId::LicenseRequestTrialExpiryReminder> {
+    using Request = Empty;
+    using Response = RequestTrialExpiryReminderResult;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::LicenseRequestTrialExpiryReminder);
+    static constexpr const char* name = "license.requestTrialExpiryReminder";
 };
 
 template <EventId Id>

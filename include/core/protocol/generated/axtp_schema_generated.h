@@ -1899,6 +1899,10 @@ inline constexpr FieldDescriptor kInputMouseConstraintsFields[] = {
     { 0x05, "continuousScroll", FieldType::Bool, true, 0, 0 },
 };
 
+inline constexpr FieldDescriptor kRequestTrialExpiryReminderResultFields[] = {
+    { 0x01, "outcome", FieldType::Enum, true, 0, 0 },
+};
+
 inline constexpr FieldDescriptor kRegisterIdentityResultFields[] = {
     { 0x01, "deviceId", FieldType::String, true, 0, 0 },
     { 0x02, "status", FieldType::Enum, true, 0, 0 },
@@ -2001,6 +2005,7 @@ inline constexpr FieldDescriptor kLicensePlanSummaryFields[] = {
 inline constexpr FieldDescriptor kLicensePlanSelfServiceCapabilitiesFields[] = {
     { 0x01, "supportsPlanQuery", FieldType::Bool, true, 0, 0 },
     { 0x02, "supportsTrialApplication", FieldType::Bool, true, 0, 0 },
+    { 0x03, "supportsTrialExpiryReminder", FieldType::Bool, false, 0, 0 },
 };
 
 inline constexpr FieldDescriptor kNetworkGetInterfacesParamsFields[] = {
@@ -2848,6 +2853,52 @@ inline constexpr FieldDescriptor kSystemLifecycleCapabilityFields[] = {
     { 0x03, "supportedTriggerTypes", FieldType::Array, true, 0, 0 },
 };
 
+inline constexpr FieldDescriptor kGetScriptExecutionCapabilitiesParamsFields[] = {
+
+};
+
+inline constexpr FieldDescriptor kGetScriptExecutionCapabilitiesResultFields[] = {
+    { 0x01, "capability", FieldType::Object, true, 0, 0 },
+};
+
+inline constexpr FieldDescriptor kCreateScriptExecutionParamsFields[] = {
+    { 0x01, "executionId", FieldType::String, true, 0, 0 },
+    { 0x02, "interpreter", FieldType::Enum, true, 0, 0 },
+    { 0x03, "script", FieldType::String, true, 0, 0 },
+};
+
+inline constexpr FieldDescriptor kScriptExecutionRefFields[] = {
+    { 0x01, "executionId", FieldType::String, true, 0, 0 },
+};
+
+inline constexpr FieldDescriptor kScriptExecutionSnapshotFields[] = {
+    { 0x01, "executionId", FieldType::String, true, 0, 0 },
+    { 0x02, "state", FieldType::Enum, true, 0, 0 },
+    { 0x03, "cancelRequested", FieldType::Bool, false, 0, 0 },
+    { 0x04, "exitCode", FieldType::Int64, false, 0, 0 },
+    { 0x05, "reason", FieldType::Enum, false, 0, 0 },
+};
+
+inline constexpr FieldDescriptor kScriptExecutionResultFields[] = {
+    { 0x01, "executionId", FieldType::String, true, 0, 0 },
+    { 0x02, "state", FieldType::Enum, true, 0, 0 },
+    { 0x03, "cancelRequested", FieldType::Bool, false, 0, 0 },
+    { 0x04, "exitCode", FieldType::Int64, false, 0, 0 },
+    { 0x05, "reason", FieldType::Enum, false, 0, 0 },
+    { 0x06, "stdout", FieldType::String, false, 0, 0 },
+    { 0x07, "stderr", FieldType::String, false, 0, 0 },
+    { 0x08, "truncated", FieldType::Bool, false, 0, 0 },
+};
+
+inline constexpr FieldDescriptor kScriptExecutionCapabilityFields[] = {
+    { 0x01, "enabled", FieldType::Bool, true, 0, 0 },
+    { 0x02, "interpreters", FieldType::Array, true, 0, 0 },
+    { 0x03, "maxScriptBytes", FieldType::Uint32, true, 1, 0 },
+    { 0x04, "maxOutputBytes", FieldType::Uint32, true, 0, 0 },
+    { 0x05, "executionTimeLimitMs", FieldType::Uint32, true, 1, 0 },
+    { 0x06, "resultRetentionMs", FieldType::Uint32, true, 1, 0 },
+};
+
 inline constexpr FieldDescriptor kVideoGetStreamCapabilitiesParamsFields[] = {
     { 0x01, "source", FieldType::String, false, 0, 0 },
     { 0x02, "includeRuntimeState", FieldType::Bool, false, 0, 0 },
@@ -3220,6 +3271,7 @@ inline constexpr SchemaDescriptor kInputCloseStreamResultSchema = { "InputCloseS
 inline constexpr SchemaDescriptor kInputStreamCapabilitySchema = { "InputStreamCapability", kInputStreamCapabilityFields, 9 };
 inline constexpr SchemaDescriptor kInputTouchConstraintsSchema = { "InputTouchConstraints", kInputTouchConstraintsFields, 1 };
 inline constexpr SchemaDescriptor kInputMouseConstraintsSchema = { "InputMouseConstraints", kInputMouseConstraintsFields, 5 };
+inline constexpr SchemaDescriptor kRequestTrialExpiryReminderResultSchema = { "RequestTrialExpiryReminderResult", kRequestTrialExpiryReminderResultFields, 1 };
 inline constexpr SchemaDescriptor kRegisterIdentityResultSchema = { "RegisterIdentityResult", kRegisterIdentityResultFields, 3 };
 inline constexpr SchemaDescriptor kReportReceiptParamsSchema = { "ReportReceiptParams", kReportReceiptParamsFields, 5 };
 inline constexpr SchemaDescriptor kReportReceiptResultSchema = { "ReportReceiptResult", kReportReceiptResultFields, 1 };
@@ -3237,7 +3289,7 @@ inline constexpr SchemaDescriptor kLicenseReconciliationCapabilitiesSchema = { "
 inline constexpr SchemaDescriptor kApplyTrialResultSchema = { "ApplyTrialResult", kApplyTrialResultFields, 3 };
 inline constexpr SchemaDescriptor kGetCurrentPlanResultSchema = { "GetCurrentPlanResult", kGetCurrentPlanResultFields, 7 };
 inline constexpr SchemaDescriptor kLicensePlanSummarySchema = { "LicensePlanSummary", kLicensePlanSummaryFields, 5 };
-inline constexpr SchemaDescriptor kLicensePlanSelfServiceCapabilitiesSchema = { "LicensePlanSelfServiceCapabilities", kLicensePlanSelfServiceCapabilitiesFields, 2 };
+inline constexpr SchemaDescriptor kLicensePlanSelfServiceCapabilitiesSchema = { "LicensePlanSelfServiceCapabilities", kLicensePlanSelfServiceCapabilitiesFields, 3 };
 inline constexpr SchemaDescriptor kNetworkGetInterfacesParamsSchema = { "NetworkGetInterfacesParams", kNetworkGetInterfacesParamsFields, 1 };
 inline constexpr SchemaDescriptor kNetworkGetInterfaceInfoParamsSchema = { "NetworkGetInterfaceInfoParams", kNetworkGetInterfaceInfoParamsFields, 1 };
 inline constexpr SchemaDescriptor kNetworkInterfacesSchema = { "NetworkInterfaces", kNetworkInterfacesFields, 2 };
@@ -3375,6 +3427,13 @@ inline constexpr SchemaDescriptor kSystemScheduleSchema = { "SystemSchedule", kS
 inline constexpr SchemaDescriptor kSystemWeeklyTriggerSchema = { "SystemWeeklyTrigger", kSystemWeeklyTriggerFields, 3 };
 inline constexpr SchemaDescriptor kSystemLifecycleStateChangedEventSchema = { "SystemLifecycleStateChangedEvent", kSystemLifecycleStateChangedEventFields, 6 };
 inline constexpr SchemaDescriptor kSystemLifecycleCapabilitySchema = { "SystemLifecycleCapability", kSystemLifecycleCapabilityFields, 3 };
+inline constexpr SchemaDescriptor kGetScriptExecutionCapabilitiesParamsSchema = { "GetScriptExecutionCapabilitiesParams", kGetScriptExecutionCapabilitiesParamsFields, 0 };
+inline constexpr SchemaDescriptor kGetScriptExecutionCapabilitiesResultSchema = { "GetScriptExecutionCapabilitiesResult", kGetScriptExecutionCapabilitiesResultFields, 1 };
+inline constexpr SchemaDescriptor kCreateScriptExecutionParamsSchema = { "CreateScriptExecutionParams", kCreateScriptExecutionParamsFields, 3 };
+inline constexpr SchemaDescriptor kScriptExecutionRefSchema = { "ScriptExecutionRef", kScriptExecutionRefFields, 1 };
+inline constexpr SchemaDescriptor kScriptExecutionSnapshotSchema = { "ScriptExecutionSnapshot", kScriptExecutionSnapshotFields, 5 };
+inline constexpr SchemaDescriptor kScriptExecutionResultSchema = { "ScriptExecutionResult", kScriptExecutionResultFields, 8 };
+inline constexpr SchemaDescriptor kScriptExecutionCapabilitySchema = { "ScriptExecutionCapability", kScriptExecutionCapabilityFields, 6 };
 inline constexpr SchemaDescriptor kVideoGetStreamCapabilitiesParamsSchema = { "VideoGetStreamCapabilitiesParams", kVideoGetStreamCapabilitiesParamsFields, 2 };
 inline constexpr SchemaDescriptor kVideoStreamCapabilitiesSchema = { "VideoStreamCapabilities", kVideoStreamCapabilitiesFields, 11 };
 inline constexpr SchemaDescriptor kVideoStreamSourceSchema = { "VideoStreamSource", kVideoStreamSourceFields, 10 };
