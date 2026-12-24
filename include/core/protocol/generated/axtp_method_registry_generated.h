@@ -150,8 +150,9 @@ inline constexpr MethodDescriptor kMethodRegistry[] = {
     { 0x1906, "license.applyTrial", "license", "Empty", "ApplyTrialResult" },
     { 0x1907, "license.getCurrentPlan", "license", "Empty", "GetCurrentPlanResult" },
     { 0x1908, "license.requestTrialExpiryReminder", "license", "Empty", "RequestTrialExpiryReminderResult" },
+    { 0x1909, "license.getTrialStatus", "license", "Empty", "GetTrialStatusResult" },
 };
 
-inline constexpr std::size_t kMethodRegistryCount = 136;
+inline constexpr std::size_t kMethodRegistryCount = 137;
 
 } // namespace axtp
