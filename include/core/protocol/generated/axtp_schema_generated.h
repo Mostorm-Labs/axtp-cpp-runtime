@@ -418,6 +418,26 @@ inline constexpr FieldDescriptor kAudioStreamStatsFields[] = {
     { 0x04, "jitterMs", FieldType::Uint32, false, 0, 0 },
 };
 
+inline constexpr FieldDescriptor kCameraExposureModeFields[] = {
+    { 0x01, "mode", FieldType::Enum, true, 0, 0 },
+};
+
+inline constexpr FieldDescriptor kCameraExposureIsoFields[] = {
+    { 0x01, "iso", FieldType::Uint16, true, 100, 3200 },
+};
+
+inline constexpr FieldDescriptor kCameraExposureShutterFields[] = {
+    { 0x01, "shutterDenominator", FieldType::Uint16, true, 30, 8000 },
+};
+
+inline constexpr FieldDescriptor kCameraExposureCompensationFields[] = {
+    { 0x01, "compensation", FieldType::Uint8, true, 0, 100 },
+};
+
+inline constexpr FieldDescriptor kCameraExposureSwitchFields[] = {
+    { 0x01, "enabled", FieldType::Uint8, true, 0, 1 },
+};
+
 inline constexpr FieldDescriptor kCastSourceSummaryFields[] = {
     { 0x01, "name", FieldType::String, false, 0, 0 },
     { 0x02, "model", FieldType::String, false, 0, 0 },
@@ -3103,6 +3123,11 @@ inline constexpr SchemaDescriptor kAudioStreamStateChangedEventSchema = { "Audio
 inline constexpr SchemaDescriptor kAudioStreamSourceStateChangedEventSchema = { "AudioStreamSourceStateChangedEvent", kAudioStreamSourceStateChangedEventFields, 5 };
 inline constexpr SchemaDescriptor kAudioStreamStatsReportedEventSchema = { "AudioStreamStatsReportedEvent", kAudioStreamStatsReportedEventFields, 2 };
 inline constexpr SchemaDescriptor kAudioStreamStatsSchema = { "AudioStreamStats", kAudioStreamStatsFields, 4 };
+inline constexpr SchemaDescriptor kCameraExposureModeSchema = { "CameraExposureMode", kCameraExposureModeFields, 1 };
+inline constexpr SchemaDescriptor kCameraExposureIsoSchema = { "CameraExposureIso", kCameraExposureIsoFields, 1 };
+inline constexpr SchemaDescriptor kCameraExposureShutterSchema = { "CameraExposureShutter", kCameraExposureShutterFields, 1 };
+inline constexpr SchemaDescriptor kCameraExposureCompensationSchema = { "CameraExposureCompensation", kCameraExposureCompensationFields, 1 };
+inline constexpr SchemaDescriptor kCameraExposureSwitchSchema = { "CameraExposureSwitch", kCameraExposureSwitchFields, 1 };
 inline constexpr SchemaDescriptor kCastSourceSummarySchema = { "CastSourceSummary", kCastSourceSummaryFields, 5 };
 inline constexpr SchemaDescriptor kCastMediaSummarySchema = { "CastMediaSummary", kCastMediaSummaryFields, 7 };
 inline constexpr SchemaDescriptor kCastLastErrorSchema = { "CastLastError", kCastLastErrorFields, 4 };

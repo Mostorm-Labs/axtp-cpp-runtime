@@ -211,6 +211,102 @@ struct MethodTraits<MethodId::StreamAbort> {
 };
 
 template <>
+struct MethodTraits<MethodId::CameraGetExposureMode> {
+    using Request = Empty;
+    using Response = CameraExposureMode;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::CameraGetExposureMode);
+    static constexpr const char* name = "camera.getExposureMode";
+};
+
+template <>
+struct MethodTraits<MethodId::CameraSetExposureMode> {
+    using Request = CameraExposureMode;
+    using Response = Empty;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::CameraSetExposureMode);
+    static constexpr const char* name = "camera.setExposureMode";
+};
+
+template <>
+struct MethodTraits<MethodId::CameraGetExposureIso> {
+    using Request = Empty;
+    using Response = CameraExposureIso;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::CameraGetExposureIso);
+    static constexpr const char* name = "camera.getExposureIso";
+};
+
+template <>
+struct MethodTraits<MethodId::CameraSetExposureIso> {
+    using Request = CameraExposureIso;
+    using Response = Empty;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::CameraSetExposureIso);
+    static constexpr const char* name = "camera.setExposureIso";
+};
+
+template <>
+struct MethodTraits<MethodId::CameraGetExposureShutter> {
+    using Request = Empty;
+    using Response = CameraExposureShutter;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::CameraGetExposureShutter);
+    static constexpr const char* name = "camera.getExposureShutter";
+};
+
+template <>
+struct MethodTraits<MethodId::CameraSetExposureShutter> {
+    using Request = CameraExposureShutter;
+    using Response = Empty;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::CameraSetExposureShutter);
+    static constexpr const char* name = "camera.setExposureShutter";
+};
+
+template <>
+struct MethodTraits<MethodId::CameraGetExposureCompensation> {
+    using Request = Empty;
+    using Response = CameraExposureCompensation;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::CameraGetExposureCompensation);
+    static constexpr const char* name = "camera.getExposureCompensation";
+};
+
+template <>
+struct MethodTraits<MethodId::CameraSetExposureCompensation> {
+    using Request = CameraExposureCompensation;
+    using Response = Empty;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::CameraSetExposureCompensation);
+    static constexpr const char* name = "camera.setExposureCompensation";
+};
+
+template <>
+struct MethodTraits<MethodId::CameraGetExposureLock> {
+    using Request = Empty;
+    using Response = CameraExposureSwitch;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::CameraGetExposureLock);
+    static constexpr const char* name = "camera.getExposureLock";
+};
+
+template <>
+struct MethodTraits<MethodId::CameraSetExposureLock> {
+    using Request = CameraExposureSwitch;
+    using Response = Empty;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::CameraSetExposureLock);
+    static constexpr const char* name = "camera.setExposureLock";
+};
+
+template <>
+struct MethodTraits<MethodId::CameraGetFacePriorityMetering> {
+    using Request = Empty;
+    using Response = CameraExposureSwitch;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::CameraGetFacePriorityMetering);
+    static constexpr const char* name = "camera.getFacePriorityMetering";
+};
+
+template <>
+struct MethodTraits<MethodId::CameraSetFacePriorityMetering> {
+    using Request = CameraExposureSwitch;
+    using Response = Empty;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::CameraSetFacePriorityMetering);
+    static constexpr const char* name = "camera.setFacePriorityMetering";
+};
+
+template <>
 struct MethodTraits<MethodId::VideoOpenStream> {
     using Request = VideoOpenStreamParams;
     using Response = VideoOpenStreamResult;

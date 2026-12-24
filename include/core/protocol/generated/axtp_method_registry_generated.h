@@ -39,6 +39,18 @@ inline constexpr MethodDescriptor kMethodRegistry[] = {
     { 0x0506, "stream.pause", "stream", "StreamPauseParams", "StreamActionResult" },
     { 0x0507, "stream.resume", "stream", "StreamResumeParams", "StreamActionResult" },
     { 0x0508, "stream.abort", "stream", "StreamAbortParams", "StreamActionResult" },
+    { 0x070D, "camera.getExposureMode", "camera", "Empty", "CameraExposureMode" },
+    { 0x070E, "camera.setExposureMode", "camera", "CameraExposureMode", "Empty" },
+    { 0x070F, "camera.getExposureIso", "camera", "Empty", "CameraExposureIso" },
+    { 0x0710, "camera.setExposureIso", "camera", "CameraExposureIso", "Empty" },
+    { 0x0711, "camera.getExposureShutter", "camera", "Empty", "CameraExposureShutter" },
+    { 0x0712, "camera.setExposureShutter", "camera", "CameraExposureShutter", "Empty" },
+    { 0x0713, "camera.getExposureCompensation", "camera", "Empty", "CameraExposureCompensation" },
+    { 0x0714, "camera.setExposureCompensation", "camera", "CameraExposureCompensation", "Empty" },
+    { 0x0715, "camera.getExposureLock", "camera", "Empty", "CameraExposureSwitch" },
+    { 0x0716, "camera.setExposureLock", "camera", "CameraExposureSwitch", "Empty" },
+    { 0x0717, "camera.getFacePriorityMetering", "camera", "Empty", "CameraExposureSwitch" },
+    { 0x0718, "camera.setFacePriorityMetering", "camera", "CameraExposureSwitch", "Empty" },
     { 0x080B, "video.openStream", "video", "VideoOpenStreamParams", "VideoOpenStreamResult" },
     { 0x080C, "video.closeStream", "video", "VideoCloseStreamParams", "VideoCloseStreamResult" },
     { 0x080D, "video.getStreamState", "video", "VideoGetStreamStateParams", "VideoStreamState" },
@@ -140,6 +152,6 @@ inline constexpr MethodDescriptor kMethodRegistry[] = {
     { 0x1908, "license.requestTrialExpiryReminder", "license", "Empty", "RequestTrialExpiryReminderResult" },
 };
 
-inline constexpr std::size_t kMethodRegistryCount = 124;
+inline constexpr std::size_t kMethodRegistryCount = 136;
 
 } // namespace axtp
