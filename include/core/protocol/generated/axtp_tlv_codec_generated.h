@@ -388,6 +388,26 @@ constexpr std::uint8_t DROPPED_PACKETS = 0x03;
 constexpr std::uint8_t JITTER_MS = 0x04;
 }
 
+namespace fields::camera_exposure_mode {
+constexpr std::uint8_t MODE = 0x01;
+}
+
+namespace fields::camera_exposure_iso {
+constexpr std::uint8_t ISO = 0x01;
+}
+
+namespace fields::camera_exposure_shutter {
+constexpr std::uint8_t SHUTTER_DENOMINATOR = 0x01;
+}
+
+namespace fields::camera_exposure_compensation {
+constexpr std::uint8_t COMPENSATION = 0x01;
+}
+
+namespace fields::camera_exposure_switch {
+constexpr std::uint8_t ENABLED = 0x01;
+}
+
 namespace fields::cast_source_summary {
 constexpr std::uint8_t NAME = 0x01;
 constexpr std::uint8_t MODEL = 0x02;
@@ -3561,6 +3581,26 @@ struct AudioStreamStats {
     bool has_droppedPackets = false;
     std::uint32_t jitterMs = 0;
     bool has_jitterMs = false;
+};
+
+struct CameraExposureMode {
+    std::uint32_t mode = 0;
+};
+
+struct CameraExposureIso {
+    std::uint16_t iso = 0;
+};
+
+struct CameraExposureShutter {
+    std::uint16_t shutterDenominator = 0;
+};
+
+struct CameraExposureCompensation {
+    std::uint8_t compensation = 0;
+};
+
+struct CameraExposureSwitch {
+    std::uint8_t enabled = 0;
 };
 
 struct CastSourceSummary {
@@ -7184,6 +7224,21 @@ bool DecodeAudioStreamStatsReportedEvent(TlvReader& reader, AudioStreamStatsRepo
 
 bool EncodeAudioStreamStats(const AudioStreamStats& input, TlvWriter& writer, ErrorCode* error);
 bool DecodeAudioStreamStats(TlvReader& reader, AudioStreamStats* output, ErrorCode* error);
+
+bool EncodeCameraExposureMode(const CameraExposureMode& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeCameraExposureMode(TlvReader& reader, CameraExposureMode* output, ErrorCode* error);
+
+bool EncodeCameraExposureIso(const CameraExposureIso& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeCameraExposureIso(TlvReader& reader, CameraExposureIso* output, ErrorCode* error);
+
+bool EncodeCameraExposureShutter(const CameraExposureShutter& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeCameraExposureShutter(TlvReader& reader, CameraExposureShutter* output, ErrorCode* error);
+
+bool EncodeCameraExposureCompensation(const CameraExposureCompensation& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeCameraExposureCompensation(TlvReader& reader, CameraExposureCompensation* output, ErrorCode* error);
+
+bool EncodeCameraExposureSwitch(const CameraExposureSwitch& input, TlvWriter& writer, ErrorCode* error);
+bool DecodeCameraExposureSwitch(TlvReader& reader, CameraExposureSwitch* output, ErrorCode* error);
 
 bool EncodeCastSourceSummary(const CastSourceSummary& input, TlvWriter& writer, ErrorCode* error);
 bool DecodeCastSourceSummary(TlvReader& reader, CastSourceSummary* output, ErrorCode* error);
