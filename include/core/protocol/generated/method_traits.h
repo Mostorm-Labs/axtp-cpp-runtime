@@ -1098,6 +1098,14 @@ struct MethodTraits<MethodId::LicenseRequestTrialExpiryReminder> {
     static constexpr const char* name = "license.requestTrialExpiryReminder";
 };
 
+template <>
+struct MethodTraits<MethodId::LicenseGetTrialStatus> {
+    using Request = Empty;
+    using Response = GetTrialStatusResult;
+    static constexpr std::uint16_t id = static_cast<std::uint16_t>(MethodId::LicenseGetTrialStatus);
+    static constexpr const char* name = "license.getTrialStatus";
+};
+
 template <EventId Id>
 struct EventTraits;
 

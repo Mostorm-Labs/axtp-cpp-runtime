@@ -2000,32 +2000,51 @@ inline constexpr FieldDescriptor kLicenseReconciliationCapabilitiesFields[] = {
 
 inline constexpr FieldDescriptor kApplyTrialResultFields[] = {
     { 0x01, "outcome", FieldType::Enum, true, 0, 0 },
-    { 0x02, "plan", FieldType::Object, true, 0, 0 },
     { 0x03, "credentialPending", FieldType::Bool, true, 0, 0 },
 };
 
 inline constexpr FieldDescriptor kGetCurrentPlanResultFields[] = {
-    { 0x01, "planKind", FieldType::Enum, true, 0, 0 },
     { 0x02, "planCode", FieldType::String, true, 0, 0 },
     { 0x03, "planName", FieldType::String, true, 0, 0 },
     { 0x04, "effectiveAt", FieldType::String, true, 0, 0 },
     { 0x05, "expiresAt", FieldType::String, true, 0, 0 },
-    { 0x06, "trialClaimed", FieldType::Bool, true, 0, 0 },
     { 0x07, "evaluatedAt", FieldType::String, true, 0, 0 },
 };
 
+inline constexpr FieldDescriptor kGetTrialStatusResultFields[] = {
+    { 0x01, "maxClaims", FieldType::Uint8, true, 2, 2 },
+    { 0x02, "claimedCount", FieldType::Uint8, true, 0, 2 },
+    { 0x03, "remainingClaims", FieldType::Uint8, true, 0, 2 },
+    { 0x04, "status", FieldType::Enum, true, 0, 0 },
+    { 0x05, "latestTrialStatus", FieldType::Enum, true, 0, 0 },
+    { 0x06, "trialPlan", FieldType::Object, true, 0, 0 },
+    { 0x07, "activeTrial", FieldType::Object, true, 0, 0 },
+    { 0x08, "evaluatedAt", FieldType::String, true, 0, 0 },
+};
+
+inline constexpr FieldDescriptor kLicenseTrialPlanFields[] = {
+    { 0x01, "planCode", FieldType::String, true, 0, 0 },
+    { 0x02, "planName", FieldType::String, true, 0, 0 },
+    { 0x03, "duration", FieldType::Object, true, 0, 0 },
+};
+
+inline constexpr FieldDescriptor kLicenseTrialDurationFields[] = {
+    { 0x01, "unit", FieldType::Enum, true, 0, 0 },
+    { 0x02, "value", FieldType::Uint32, true, 1, 0 },
+};
+
 inline constexpr FieldDescriptor kLicensePlanSummaryFields[] = {
-    { 0x01, "planKind", FieldType::Enum, true, 0, 0 },
     { 0x02, "planCode", FieldType::String, true, 0, 0 },
     { 0x03, "planName", FieldType::String, true, 0, 0 },
     { 0x04, "effectiveAt", FieldType::String, true, 0, 0 },
     { 0x05, "expiresAt", FieldType::String, true, 0, 0 },
 };
 
-inline constexpr FieldDescriptor kLicensePlanSelfServiceCapabilitiesFields[] = {
+inline constexpr FieldDescriptor kLicensePlanServiceCapabilitiesFields[] = {
     { 0x01, "supportsPlanQuery", FieldType::Bool, true, 0, 0 },
     { 0x02, "supportsTrialApplication", FieldType::Bool, true, 0, 0 },
     { 0x03, "supportsTrialExpiryReminder", FieldType::Bool, false, 0, 0 },
+    { 0x04, "supportsTrialStatusQuery", FieldType::Bool, false, 0, 0 },
 };
 
 inline constexpr FieldDescriptor kNetworkGetInterfacesParamsFields[] = {
@@ -3311,10 +3330,13 @@ inline constexpr SchemaDescriptor kLicenseVersionPairSchema = { "LicenseVersionP
 inline constexpr SchemaDescriptor kLicenseRegistrationCapabilitiesSchema = { "LicenseRegistrationCapabilities", kLicenseRegistrationCapabilitiesFields, 1 };
 inline constexpr SchemaDescriptor kLicenseCredentialDeliveryCapabilitiesSchema = { "LicenseCredentialDeliveryCapabilities", kLicenseCredentialDeliveryCapabilitiesFields, 3 };
 inline constexpr SchemaDescriptor kLicenseReconciliationCapabilitiesSchema = { "LicenseReconciliationCapabilities", kLicenseReconciliationCapabilitiesFields, 1 };
-inline constexpr SchemaDescriptor kApplyTrialResultSchema = { "ApplyTrialResult", kApplyTrialResultFields, 3 };
-inline constexpr SchemaDescriptor kGetCurrentPlanResultSchema = { "GetCurrentPlanResult", kGetCurrentPlanResultFields, 7 };
-inline constexpr SchemaDescriptor kLicensePlanSummarySchema = { "LicensePlanSummary", kLicensePlanSummaryFields, 5 };
-inline constexpr SchemaDescriptor kLicensePlanSelfServiceCapabilitiesSchema = { "LicensePlanSelfServiceCapabilities", kLicensePlanSelfServiceCapabilitiesFields, 3 };
+inline constexpr SchemaDescriptor kApplyTrialResultSchema = { "ApplyTrialResult", kApplyTrialResultFields, 2 };
+inline constexpr SchemaDescriptor kGetCurrentPlanResultSchema = { "GetCurrentPlanResult", kGetCurrentPlanResultFields, 5 };
+inline constexpr SchemaDescriptor kGetTrialStatusResultSchema = { "GetTrialStatusResult", kGetTrialStatusResultFields, 8 };
+inline constexpr SchemaDescriptor kLicenseTrialPlanSchema = { "LicenseTrialPlan", kLicenseTrialPlanFields, 3 };
+inline constexpr SchemaDescriptor kLicenseTrialDurationSchema = { "LicenseTrialDuration", kLicenseTrialDurationFields, 2 };
+inline constexpr SchemaDescriptor kLicensePlanSummarySchema = { "LicensePlanSummary", kLicensePlanSummaryFields, 4 };
+inline constexpr SchemaDescriptor kLicensePlanServiceCapabilitiesSchema = { "LicensePlanServiceCapabilities", kLicensePlanServiceCapabilitiesFields, 4 };
 inline constexpr SchemaDescriptor kNetworkGetInterfacesParamsSchema = { "NetworkGetInterfacesParams", kNetworkGetInterfacesParamsFields, 1 };
 inline constexpr SchemaDescriptor kNetworkGetInterfaceInfoParamsSchema = { "NetworkGetInterfaceInfoParams", kNetworkGetInterfaceInfoParamsFields, 1 };
 inline constexpr SchemaDescriptor kNetworkInterfacesSchema = { "NetworkInterfaces", kNetworkInterfacesFields, 2 };
